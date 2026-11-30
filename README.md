@@ -1,4 +1,24 @@
-# Rapid-Rugger
+<p align="center">
+  <img src="docs/media/rapid-rugger-banner.svg" alt="Rapid-Rugger — Your voice is your interface" width="100%">
+</p>
+
+<h1 align="center">Rapid-Rugger</h1>
+<p align="center"><strong>Voice-first commerce for the businesses that India runs on.</strong></p>
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=LAqIZti9J88"><img alt="Watch demo" src="https://img.shields.io/badge/Watch%20Demo-YouTube-CC181E?style=for-the-badge&logo=youtube&logoColor=white"></a>
+  <a href="https://script.google.com/macros/s/AKfycbw2MwJhsWKG9LJohR9Ap9E51-z0FuBOb6q3kKcTo4FMN1_m0IHGUUcq18puBhbfNBkW/exec"><img alt="Live storefront" src="https://img.shields.io/badge/Open-Live%20Storefront-355B47?style=for-the-badge"></a>
+  <a href="submission/rapid-rugger-pitch.pdf"><img alt="Pitch deck" src="https://img.shields.io/badge/Read-Pitch%20Deck-A76A46?style=for-the-badge"></a>
+</p>
+<p align="center">
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-20%2B-339933?logo=nodedotjs&logoColor=white">
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white">
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?logo=javascript&logoColor=black">
+  <img alt="Wispr Flow" src="https://img.shields.io/badge/Wispr%20Flow-Dictation-6150A8">
+  <img alt="Keyless build" src="https://img.shields.io/badge/Build-No%20API%20Keys-355B47">
+</p>
+<p align="center"><a href="#quick-start--one-command-no-secret-keys">Quick start</a> · <a href="#what-makes-rapid-rugger-different">Features</a> · <a href="#technical-architecture">Architecture</a> · <a href="#business-impact-and-launch-plan">Business impact</a></p>
+
+---
 
 > **India runs on voice. Why should its businesses depend on keyboards?**
 
@@ -7,6 +27,30 @@
 Built for **India Runs on Voice — Round 2**, under the **Livelihoods and Small Business** theme. Our team is based in Bengaluru, Karnataka, with a carpet-sourcing connection to Uttar Pradesh.
 
 [Watch the YouTube demo](https://www.youtube.com/watch?v=LAqIZti9J88) · [Open the live storefront](https://script.google.com/macros/s/AKfycbw2MwJhsWKG9LJohR9Ap9E51-z0FuBOb6q3kKcTo4FMN1_m0IHGUUcq18puBhbfNBkW/exec) · [Submission guide](SUBMISSION.md) · [Technical notes](PROJECT_NOTES.md) · [Repository pitch deck](submission/rapid-rugger-pitch.pdf)
+
+## Watch Rapid-Rugger in action
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=LAqIZti9J88"><img src="https://i.ytimg.com/vi/LAqIZti9J88/hqdefault.jpg" alt="Watch Rapid-Rugger's hackathon demo on YouTube" width="640"></a>
+</p>
+<p align="center"><a href="https://www.youtube.com/watch?v=LAqIZti9J88"><strong>▶ Watch the project demonstration</strong></a></p>
+
+## Inspired by real craftsmanship
+
+<table>
+<tr>
+<td width="33%"><img src="public/carpets/carpet-01.jpg" alt="Carpet reference photograph 1" width="100%"></td>
+<td width="33%"><img src="public/carpets/carpet-02.jpg" alt="Carpet reference photograph 2" width="100%"></td>
+<td width="33%"><img src="public/carpets/carpet-03.jpg" alt="Carpet reference photograph 3" width="100%"></td>
+</tr>
+<tr>
+<td><img src="public/carpets/carpet-04.jpg" alt="Carpet reference photograph 4" width="100%"></td>
+<td><img src="public/carpets/carpet-06.jpg" alt="Carpet reference photograph 6" width="100%"></td>
+<td><img src="public/carpets/carpet-07.jpg" alt="Carpet reference photograph 7" width="100%"></td>
+</tr>
+</table>
+
+*Actual reference photographs already included in the repository; not asserted to be current shop inventory.*
 
 ## The problem
 
