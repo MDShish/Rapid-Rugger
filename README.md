@@ -1,62 +1,158 @@
 # Rapid-Rugger
 
-Rapid-Rugger is a voice-first carpet listing and discovery prototype for small sellers in Bengaluru who source carpets from Uttar Pradesh. A seller adds stock in Hindi or Hindi-English, checks the extracted details, fills any missing values and confirms before saving. A buyer describes size, colour, material or budget and searches the confirmed demo catalog.
+> **India runs on voice. Why should its businesses depend on keyboards?**
 
-The product's distinctive step is a **voice-confirmed stock receipt**: every saved listing carries the time it was confirmed, and the buyer sees only attributes and availability that exist in the catalog. Sellers can attach an optional photo of the actual item. A small shop dictionary lets a seller map a local colour or material phrase to the term used in the catalog; it is stored in that browser and checked against later transcripts. The prototype does not guess a product detail, infer attributes from a photo, or claim a match that is absent from its data.
+**A voice-first commerce prototype for independent carpet retailers and interior décor shoppers.**
 
-This is a separate Round 2 prototype. It does not change the existing Rapid-Rugger marketplace, live backend, checkout or payment flow.
+Built for **India Runs on Voice — Round 2**, under the **Livelihoods and Small Business** theme. Our team is based in Bengaluru, Karnataka, with a carpet-sourcing connection to Uttar Pradesh.
 
-## Start the app
+[Open the companion live storefront](https://script.google.com/macros/s/AKfycbw2MwJhsWKG9LJohR9Ap9E51-z0FuBOb6q3kKcTo4FMN1_m0IHGUUcq18puBhbfNBkW/exec) · [Submission guide](SUBMISSION.md) · [Technical notes](PROJECT_NOTES.md) · [Repository pitch deck](submission/rapid-rugger-pitch.pdf)
 
-Requirements: Docker Desktop with Compose. A local run needs Node.js 20 or later.
+## The problem
 
-```sh
+Traditional carpet sellers know their products, but translating that knowledge into digital listings requires repetitive typing, multiple form fields and consistent stock updates. Customers face similar friction when searching by colour, size, material and budget.
+
+Rapid-Rugger turns everyday conversations into structured, reviewable business actions. The goal is to make small-business digitization more accessible, especially for sellers who are comfortable speaking Hindi or Hinglish.
+
+## What makes Rapid-Rugger different
+
+**Wispr Flow is the input. Action is the output.** A spoken description becomes a draft, not trusted inventory. The seller reviews and confirms the extracted details before the system saves them.
+
+The core innovation is a **voice-confirmed stock receipt**: every confirmed listing or stock update carries a server-generated confirmation timestamp. Buyers search actual stored attributes and positive stock counts rather than invented recommendations. The timestamp indicates the last seller confirmation; it does not guarantee real-time availability.
+
+### Seller experience
+
+- Dictate a product in Hindi, Hinglish or English, using Wispr Flow or supported browser speech recognition.
+- Extract size, colour, material, price and stock into editable fields.
+- Resolve missing details using visible follow-up questions and optional spoken prompts.
+- Attach an optional actual product photo (JPEG, PNG or WebP, up to 2 MB).
+- Review and confirm before saving a timestamped listing.
+- Update current stock by voice; zero-stock items are excluded from buyer search.
+- Add local colour/material synonyms to a browser-local shop dictionary.
+
+### Buyer experience
+
+- Describe a desired carpet naturally rather than filling several filters manually.
+- Review or correct the extracted preferences.
+- Search by size, colour, material and maximum price.
+- See matching catalog records, available stock and confirmation time.
+- Receive an explicit no-match result if no eligible item exists.
+
+## Quick start — one command, no secret keys
+
+This repository contains the independently runnable **Round 2 Node.js prototype**. It does not require a Wispr API key, LLM API key, Google account or paid backend service.
+
+Prerequisite: Docker with Docker Compose.
+
+```bash
+git clone https://github.com/MDShish/Rapid-Rugger.git
+cd Rapid-Rugger
 docker compose up --build
 ```
 
-Open <http://localhost:8080>. The app starts without API keys. The first run creates a local JSON catalog containing clearly labelled synthetic demo records. Newly confirmed listings persist in the Docker volume.
+Open **http://localhost:8080** in your browser.
 
-For a local run with Node.js 20 or later, use `npm start`; the JSON catalog is created in the project's `data/` directory.
+The Docker named volume persists listings and uploaded photos. The initial catalog contains clearly labelled synthetic demonstration records. To run without Docker, use Node.js 20+ and run `npm start` from the repository root. The local data directory is `data/`.
 
-## Voice and fallback behavior
+Health endpoint: http://localhost:8080/api/health
 
-- The browser Speech Recognition API captures speech when the user taps a microphone and grants browser microphone access.
-- Choose Hindi + Hinglish or English (India). The prototype accepts common Hindi, English and mixed-language colour and number words, then shows an editable transcript and fields.
-- Free-form speech remains the starting point; fields are a review and correction step, not a required menu of choices. A seller may attach one JPEG, PNG or WebP photo up to 2 MB to a listing. The photo is shown to buyers but is not analysed to fill product details.
-- **Wispr Flow path:** click “Use Wispr Flow” to focus the relevant transcript, then invoke the shortcut configured in the installed Wispr Flow app. Flow dictates into the focused field; review the inserted transcript before parsing or saving. This is a device-level dictation workflow, not an embedded Wispr API integration. The app does not require a Wispr or AI key.
-- **Current-stock check:** open “Update stock by voice” on a catalog card, say how many pieces are currently left, review the count and confirm. Setting stock to zero hides that listing from buyer search. This changes only the prototype catalog; it does not process sales or decrement stock automatically.
-- The shop dictionary and prototype activity counts are saved in browser local storage. They are per-browser demo settings, not shared accounts or real seller-performance metrics.
-- Browser support and recognition quality vary. If speech recognition is unavailable or unclear, the user can type into the transcript or use a voice typing tool such as Wispr Flow, then edit before continuing.
-- Spoken follow-up questions can use browser text-to-speech. The text question stays visible if speech output is unavailable.
-- There is no paid AI model, cloud speech API key, checkout, payment integration or connection to the existing live marketplace.
+## Try it in three minutes
 
-## API
+| Step | Action |
+| --- | --- |
+| 1. Dictate | Click **Use Wispr Flow**, invoke your configured desktop shortcut and speak a listing. |
+| 2. Review | Try: "Red wool carpet, 6 by 9, 12 pieces in stock." Supply the missing price when prompted. |
+| 3. Confirm | Correct any misheard attributes and save. Observe the confirmation timestamp. |
+| 4. Search | Say: "Red wool carpet, 6 by 9, under 8000 rupees." Use a confirmed listing with a matching price. |
+| 5. Verify stock | Open **Update stock by voice**, confirm zero available pieces and repeat the search. The listing should no longer match. |
 
-- `GET /api/health` reports whether the keyless demo service is running.
-- `GET /api/listings` returns the synthetic catalog and seller-confirmed prototype listings.
-- `POST /api/listings` saves a listing only when `confirmed: true` and all required fields pass validation.
-- `PATCH /api/listings/:id/stock` updates the current available count only when `confirmed: true`; it refreshes the seller-confirmed timestamp. A count of zero excludes the listing from buyer results.
-- `POST /api/search` filters the current catalog by exact size and optional colour, material and maximum price. Out-of-stock items never appear in results.
-- Confirmed listing photos are stored in the Docker data volume and served from `/media/<generated-id>`. The server accepts only validated JPEG, PNG and WebP image data up to 2 MB.
+### How Wispr Flow is used
 
-All records are demo data. Do not represent the sample items or prices as real shop inventory. The prototype covers adding a listing, manually confirming a current stock count and finding it. It does not know when a sale takes place and does not automatically decrement stock.
+The installed Wispr Flow desktop app inserts dictated text into a focused transcript field. The application then parses the text, surfaces editable fields and executes confirmed actions. This is **device-level dictation compatibility, not direct Wispr API integration**.
 
-## How the flow works
+Browser speech recognition is an alternative and may require microphone permission and network availability. Typed text works as a fallback; spoken follow-up questions depend on browser text-to-speech availability. The app itself starts without any secret keys.
 
-```text
-Seller speech
-  -> browser transcript
-  -> editable detail extraction
-  -> visible follow-up for missing fields
-  -> seller confirmation
-  -> Node API validation and JSON save
-  -> optional current-stock dictation and seller confirmation
-  -> buyer speech and catalog search
-  -> result with listed facts and confirmation time
+## Technical architecture
+
+```mermaid
+flowchart TD
+    A["Wispr Flow / browser microphone / typed text"] --> B["Editable transcript"]
+    B --> C["Deterministic intent parser + shop dictionary"]
+    C --> D["Review / missing-field follow-up"]
+    D --> E["User confirmation"]
+    E --> F["Node.js HTTP API"]
+    F --> G["Validated JSON catalog + photo storage"]
+    G --> H["Stock-aware buyer search"]
+    H --> I["Matching records / explicit no-match"]
 ```
 
-The browser parser uses explicit vocabulary and number patterns; it is not an AI model. This keeps the demo keyless and makes its behavior inspectable. It will not understand every accent or phrase, so the transcript and fields remain editable. The shop dictionary is a user-managed synonym list, not automatic learning. Uploaded photos are shown with their own confirmed listing; buyers search by confirmed text fields, not image similarity. Wispr Flow is used through its installed desktop dictation and the focused transcript field; the prototype does not claim direct access to Flow's speech engine.
+| Layer | Technology / responsibility |
+| --- | --- |
+| Frontend | HTML, CSS, vanilla JavaScript |
+| Voice input | Wispr Flow desktop dictation; browser Speech Recognition API |
+| Intent processing | Explicit vocabulary, number patterns and editable user-managed synonyms |
+| Backend | Node.js HTTP API, input validation and stock-aware filtering |
+| Persistence | JSON catalog and validated image files; Docker named volume |
+| Deployment | Docker Compose, non-root container and health check |
 
-## Store link and demo imagery
+### API reference
 
-The interface links directly to the [Shamir Carpet Store Google Maps listing](https://www.google.com/maps/place/Shahmir+Carpet+Store/@13.0424919,77.5498626,17z/data=!3m1!4b1!4m6!3m5!1s0x3bae3df827f889ad:0x40fa164a9db52f8f!8m2!3d13.0424919!4d77.5498626!16s%2Fg%2F11tmjfpt2m). The local photo gallery uses eleven carpet photos supplied for this prototype as visual references only; it does not claim they are current Shamir inventory or connect them to the synthetic listing attributes. A Carpet Point-watermarked reference image was excluded. An uploaded seller photo appears only on the listing that seller confirms.
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/api/health` | Keyless service status |
+| GET | `/api/listings` | Read the demonstration catalog |
+| POST | `/api/listings` | Validate and save a confirmed listing |
+| PATCH | `/api/listings/:id/stock` | Confirm the current available count |
+| POST | `/api/search` | Return matching in-stock records |
+| GET | `/media/<generated-id>` | Serve a saved listing photo |
+
+Both listing creation and stock updates require `confirmed: true`. Required fields, numeric ranges and photo uploads are validated by the server. Search uses normalized comparisons and does not return out-of-stock listings.
+
+### Project structure
+
+```text
+Rapid-Rugger/
+├── public/             # UI, voice workflow and client parser
+├── src/
+│   ├── catalog.js      # Validation and matching
+│   ├── file-store.js   # Catalog and photo persistence
+│   └── http-app.js     # HTTP routes
+├── data/               # Initial demo catalog
+├── server.js           # Application entry point
+├── Dockerfile
+├── docker-compose.yml
+├── PROJECT_NOTES.md
+├── SUBMISSION.md
+└── submission/        # Repository pitch material
+```
+
+## Companion storefront: Drip Drip Go
+
+The optional [live storefront](https://script.google.com/macros/s/AKfycbw2MwJhsWKG9LJohR9Ap9E51-z0FuBOb6q3kKcTo4FMN1_m0IHGUUcq18puBhbfNBkW/exec) showcases a separate upgraded commerce experience, designed around sunrise/sunset themes, scroll-responsive motion, glassmorphism and conversational shopping.
+
+The separately developed Batch 2 architecture uses Google Apps Script and a private Google Sheets database, with source-level implementations of email OTP, owner authenticator-based 2FA, role-based access, stock reservation, authoritative pricing and duplicate-order prevention. These are not dependencies of the Docker submission. Live authentication and production load have not been independently verified. Seller voice stock updates are demonstrated in the Node prototype; the upgraded inventory workspace uses authenticated forms.
+
+## Business impact and launch plan
+
+Rapid-Rugger targets independent carpet retailers and décor shoppers. Potential benefits include less repetitive data entry, multilingual accessibility, more relevant product discovery and better stock visibility.
+
+- **Pilot:** Work with local carpet sellers to evaluate realistic Hindi/Hinglish listing and search tasks.
+- **Measure:** Compare time per listing, correction rate, stock accuracy and search-to-cart conversion against the existing workflow.
+- **Monetize:** Evaluate retailer subscriptions and optional transaction fees after validating demand.
+- **Expand:** Extend the voice-to-action workflow to furnishings, handicrafts and interior décor.
+
+These are proposed outcomes and business models, not measured traction or realized revenue.
+
+## Current limitations and roadmap
+
+The submitted prototype uses a deterministic parser, not an LLM. It supports a limited vocabulary; accents and code-switching can require correction. Sample inventory and prices are synthetic. Gallery images are supplied visual references, not claims of current stock. Uploaded photos are displayed, not analysed. The Node demo has no customer accounts, automated sale tracking, checkout or payment integration. The browser-local dictionary and activity counters are not shared across devices. A seller must manually confirm updated stock.
+
+Future work includes seller pilots, broader Indian-language support, managed authentication, scalable inventory synchronization, semantic product discovery, visual search and authorized catalog imagery. Advanced AI should be evaluated against measurable improvements before adoption.
+
+## Team
+
+- MD Shish
+- Sumit Kumar Pandey
+- Md Shafaque
+
+**Rapid-Rugger — Turning India's voice into business.**
