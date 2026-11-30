@@ -36,7 +36,7 @@ The prompt is short and the catalog fields are structured. A deterministic parse
 - The demo has no user accounts, separate seller catalogs, inventory synchronization, checkout or payment.
 - The demo can manually update the current count after a seller checks it. It does not know that a sale occurred and does not automatically decrement stock.
 - Photos are optional, limited to 2 MB, and do not power visual search or automatic attribute extraction.
-- The public photo gallery contains eight user-supplied visual references, kept separate from synthetic listing fields, prices and stock. A photo with another store's watermark is excluded; none of the gallery photos are asserted to be current store inventory.
+- The public photo gallery contains eleven user-supplied visual references, kept separate from synthetic listing fields, prices and stock. A photo with another store's watermark is excluded; none of the gallery photos are asserted to be current store inventory.
 - Shop vocabulary and usage counters are stored in browser local storage; they are not shared across devices or accounts.
 - The activity panel counts prototype actions on one browser. It does not measure sales, time saved or customer impact.
 - Sellers must confirm a new count when stock changes. A timestamp cannot guarantee that an item is still available.
