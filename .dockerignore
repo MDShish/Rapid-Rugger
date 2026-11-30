@@ -1,0 +1,9 @@
+.git
+.gitignore
+node_modules
+npm-debug.log*
+data
+submission/*.pdf
+outputs
+tmp
+*.log

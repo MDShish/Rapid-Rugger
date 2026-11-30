@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#182e2a">
+    <meta name="description" content="A voice-first way for Bengaluru carpet sellers to list, confirm and update carpet stock, with Wispr Flow and browser speech input.">
+    <title>Rapid-Rugger · Carpets by voice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem("rapid-rugger.theme.v1") === "dark" ? "dark" : "light"; } catch { document.documentElement.dataset.theme = "light"; }</script>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Rapid-Rugger home">
+        <span class="brand-mark" aria-hidden="true">RR</span>
+        <span>Rapid<span class="brand-accent">-Rugger</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="location"><span class="location-dot"></span> Bengaluru, Karnataka</span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-glyph" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span></button>
+        <button class="demo-tag" id="open-catalog" type="button" aria-haspopup="dialog" aria-controls="catalog-dialog">DEMO CATALOG <span aria-hidden="true">↗</span></button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">A simpler way to sell what you already know</p>
+          <h1>Good carpets.<br><em>Just say what you have.</em></h1>
+          <p class="hero-intro">Rapid-Rugger helps small carpet sellers in Bengaluru list stock by speaking, then helps nearby buyers ask for the carpet they have in mind.</p>
+          <div class="origin-note"><span class="origin-line"></span><span>Designed around Bengaluru sellers sourcing carpets from Uttar Pradesh</span></div>
+        </div>
+          <div class="hero-art" aria-label="Rapid-Rugger voice-first carpet discovery">
+          <div class="flight-orbit flight-orbit-one"></div><div class="flight-orbit flight-orbit-two"></div>
+          <div class="hero-store-card">
+              <div class="hero-store-top"><span class="store-seal" aria-label="Rapid-Rugger RR mark">RR</span><span class="store-label">RAPID-RUGGER</span><span class="store-live-dot" aria-label="Bengaluru"></span></div>
+              <h3>Find your rug.<br><em>Just ask.</em></h3>
+              <p class="store-address">Describe it in Hindi or Hinglish.<br>See only confirmed catalog details.</p>
+              <a class="store-maps-link" href="https://www.google.com/maps/place/Shahmir+Carpet+Store/@13.0424919,77.5498626,17z/data=!3m1!4b1!4m6!3m5!1s0x3bae3df827f889ad:0x40fa164a9db52f8f!8m2!3d13.0424919!4d77.5498626!16s%2Fg%2F11tmjfpt2m" target="_blank" rel="noreferrer">Visit Shamir Carpet Store <span aria-hidden="true">↗</span></a>
+          </div>
+            <div class="hero-stamp"><span>VOICE-FIRST DISCOVERY</span><strong>Say it.<br>Find it.</strong></div>
+            <span class="hero-float-label">HINDI · HINGLISH · ENGLISH</span>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Voice listing and carpet discovery">
+        <div class="workspace-heading">
+          <div>
+            <p class="eyebrow">One clear step at a time</p>
+            <h2>What would you like to do?</h2>
+          </div>
+          <p class="privacy-note">Demo data stays in this prototype.</p>
+        </div>
+
+        <div class="mode-switch" role="tablist" aria-label="Choose seller or buyer">
+          <button class="mode-button active" id="seller-tab" role="tab" aria-selected="true" aria-controls="seller-panel" data-mode="seller"><span class="mode-number">01</span><span><strong>I sell carpets</strong><small>Add stock by voice</small></span><span class="mode-arrow">↗</span></button>
+          <button class="mode-button" id="buyer-tab" role="tab" aria-selected="false" aria-controls="buyer-panel" data-mode="buyer"><span class="mode-number">02</span><span><strong>I’m looking for one</strong><small>Find a carpet by voice</small></span><span class="mode-arrow">↗</span></button>
+        </div>
+
+        <section class="flow-panel" id="seller-panel" role="tabpanel" aria-labelledby="seller-tab">
+          <div class="flow-title-row">
+            <div><span class="step-label">SELLER · LIST STOCK</span><h3>Describe one carpet</h3><p>Say the details you know. We’ll ask about anything important that’s missing.</p></div>
+            <label class="language-control">Spoken language<select id="seller-language"><option value="hi-IN">Hindi + Hinglish</option><option value="en-IN">English (India)</option></select></label>
+          </div>
+
+          <div class="voice-row">
+            <button class="mic-button" id="seller-mic" type="button"><span class="mic-icon" aria-hidden="true">●</span><span>Browser mic</span></button>
+            <button class="wispr-button" id="seller-wispr-focus" type="button"><span aria-hidden="true">⌨</span> Use Wispr Flow</button>
+            <p id="seller-listen-status" class="listen-status" aria-live="polite">Speak naturally in Wispr Flow or use the browser microphone.</p>
+          </div>
+          <p class="wispr-hint">For Wispr Flow, click the button to focus this transcript, then use the shortcut shown in your Flow app. Enable the languages you speak in Flow settings.</p>
+          <label class="field-label" for="seller-transcript">Transcript · edit anything that was misheard</label>
+          <textarea id="seller-transcript" rows="2" placeholder="Example: Ek red carpet add karo, five by seven feet, wool, price six thousand eight hundred, two pieces in stock."></textarea>
+          <div class="transcript-actions"><button class="text-button" id="seller-parse" type="button">Continue with this description <span aria-hidden="true">→</span></button><span class="fallback-note">You can edit the transcript or type directly.</span></div>
+
+          <div class="photo-control">
+            <div class="photo-copy"><strong>Add a carpet photo <span>Optional</span></strong><p>Attach the actual item photo to its confirmed listing. Voice and your confirmation still supply the product details.</p></div>
+            <label class="photo-picker" for="seller-photo"><span aria-hidden="true">＋</span> Choose photo<input id="seller-photo" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"></label>
+            <div class="photo-preview hidden" id="seller-photo-preview"><img id="seller-photo-image" alt="Preview of the carpet photo to attach"><div><strong>Photo ready</strong><span>JPEG, PNG or WebP · up to 2 MB</span></div><button class="text-button" id="remove-photo" type="button">Remove</button></div>
+          </div>
+
+          <div class="review-area hidden" id="seller-review">
+            <div class="review-heading"><div><span class="step-label">CHECK BEFORE SAVING</span><h4>Your stock details</h4></div><span class="confirm-chip"><span></span>Review before save</span></div>
+            <div class="fields-grid">
+              <label class="data-field"><span>Size</span><input id="field-size" autocomplete="off" placeholder="e.g. 5 × 7 ft"></label>
+              <label class="data-field"><span>Colour</span><input id="field-color" autocomplete="off" placeholder="e.g. Rust"></label>
+              <label class="data-field"><span>Material</span><input id="field-material" autocomplete="off" placeholder="e.g. Wool blend"></label>
+              <label class="data-field"><span>Price (₹)</span><input id="field-price" type="number" min="1" inputmode="numeric" placeholder="e.g. 6800"></label>
+              <label class="data-field"><span>Pieces in stock</span><input id="field-stock" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 2"></label>
+            </div>
+            <div class="question-box" id="seller-question" aria-live="polite"><span class="question-icon">?</span><div><strong id="missing-title">We’ll check the missing details.</strong><p id="missing-prompt">Each answer stays editable before the listing is saved.</p></div></div>
+            <div class="review-actions">
+              <button class="button button-outline" id="ask-missing" type="button">Ask next by voice</button>
+              <button class="button button-primary" id="save-listing" type="button" disabled>Confirm &amp; add to stock</button>
+            </div>
+            <p class="honesty-note">The listing appears only after you confirm every detail. “Confirmed just now” helps buyers see when stock was last checked.</p>
+          </div>
+        </section>
+
+        <section class="flow-panel hidden" id="buyer-panel" role="tabpanel" aria-labelledby="buyer-tab" tabindex="0">
+          <div class="flow-title-row">
+            <div><span class="step-label">BUYER · FIND A MATCH</span><h3>Tell us what would work</h3><p>Say a size, colour, material or budget. We’ll search only confirmed demo listings.</p></div>
+            <label class="language-control">Spoken language<select id="buyer-language"><option value="hi-IN">Hindi + Hinglish</option><option value="en-IN">English (India)</option></select></label>
+          </div>
+          <div class="voice-row">
+            <button class="mic-button mic-button-gold" id="buyer-mic" type="button"><span class="mic-icon" aria-hidden="true">●</span><span>Browser mic</span></button>
+            <button class="wispr-button" id="buyer-wispr-focus" type="button"><span aria-hidden="true">⌨</span> Use Wispr Flow</button>
+            <p id="buyer-listen-status" class="listen-status" aria-live="polite">Speak a room need, colour, material or budget in your own words.</p>
+          </div>
+          <p class="wispr-hint">Click “Use Wispr Flow” to focus the transcript, then use your configured Flow shortcut. Check the inserted words before searching.</p>
+          <label class="field-label" for="buyer-transcript">Transcript · correct it before searching</label>
+          <textarea id="buyer-transcript" rows="2" placeholder="Example: Mujhe five by seven ka carpet chahiye, seven thousand ke andar."></textarea>
+          <div class="transcript-actions"><button class="text-button" id="buyer-parse" type="button">Find from this description <span aria-hidden="true">→</span></button><span class="fallback-note">Review or edit the transcript before searching.</span></div>
+
+          <div class="buyer-filters hidden" id="buyer-filters">
+            <span class="step-label">EDIT YOUR PREFERENCES</span>
+            <div class="fields-grid buyer-fields">
+              <label class="data-field"><span>Size</span><input id="filter-size" autocomplete="off" placeholder="Any size"></label>
+              <label class="data-field"><span>Colour</span><input id="filter-color" autocomplete="off" placeholder="Any colour"></label>
+              <label class="data-field"><span>Material</span><input id="filter-material" autocomplete="off" placeholder="Any material"></label>
+              <label class="data-field"><span>Up to (₹)</span><input id="filter-price" type="number" min="1" inputmode="numeric" placeholder="Any budget"></label>
+            </div>
+            <div class="buyer-search-row"><p id="buyer-followup" aria-live="polite">Review your preferences, then search.</p><button class="button button-primary" id="search-catalog" type="button">Search demo stock</button></div>
+          </div>
+          <div class="results-area hidden" id="buyer-results" aria-live="polite"></div>
+        </section>
+      </section>
+
+      <section class="catalog-section" id="demo-stock">
+        <div class="catalog-heading"><div><p class="eyebrow">Voice search runs on this sample stock</p><h2>Rapid-Rugger demo catalog</h2></div><span class="catalog-count" id="catalog-count">Loading…</span></div>
+        <div class="product-grid" id="catalog-grid"></div>
+        <p class="sample-disclaimer">Demo listings, prices and availability are sample data. Illustrated swatches are not product photos; seller-uploaded photos are shown with their confirmed listing. <button class="inline-link" id="open-catalog-inline" type="button">Browse the demo catalog</button></p>
+      </section>
+
+      <section class="shop-memory" aria-label="Shop vocabulary and prototype activity">
+        <div class="shop-memory-heading"><div><p class="eyebrow">SHOP MEMORY · THIS BROWSER</p><h2>Teach it the words your shop uses</h2><p>Map a local colour or material name to a searchable term. Rapid-Rugger checks this vocabulary when it reads seller and buyer transcripts.</p></div><span class="local-tag">Saved on this device</span></div>
+        <div class="memory-grid">
+          <div class="vocabulary-card">
+            <form class="term-form" id="shop-term-form">
+              <label>Word or phrase<input id="term-alias" maxlength="40" required placeholder="A term people say at your shop"></label>
+              <label>It describes<select id="term-kind"><option value="color">A colour</option><option value="material">A material</option></select></label>
+              <label>Match it to<input id="term-meaning" maxlength="40" required placeholder="The colour or material to search"></label>
+              <button class="button button-primary" type="submit">Save shop word</button>
+            </form>
+            <p class="memory-note">This is an explicit shop dictionary, not automatic language learning. You can change or remove any term below; it stays in this browser only.</p>
+            <div class="term-list" id="shop-term-list" aria-live="polite"></div>
+          </div>
+          <aside class="activity-card">
+            <div><span class="step-label">LOCAL DEMO SIGNALS</span><h3>What has happened here</h3><p>Counts prototype actions on this browser. These are not sales or customer-impact figures.</p></div>
+            <div class="activity-metrics">
+              <div><strong id="metric-listings">0</strong><span>Listings confirmed</span></div>
+              <div><strong id="metric-searches">0</strong><span>Buyer searches</span></div>
+              <div><strong id="metric-matches">0</strong><span>Searches with a match</span></div>
+              <div><strong id="metric-stock-updates">0</strong><span>Stock updates confirmed</span></div>
+              <div><strong id="metric-terms">0</strong><span>Shop words taught</span></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="catalog-dialog store-dialog" id="catalog-dialog" aria-labelledby="catalog-dialog-title">
+      <div class="catalog-dialog-head"><div><p class="eyebrow">RAPID-RUGGER · DEMO CATALOG</p><h2 id="catalog-dialog-title">Browse confirmed sample stock</h2><p>These listings demonstrate voice search and stock confirmation. Sample details are not live store inventory; product photos appear only when a seller adds one.</p></div><button class="dialog-close" id="close-catalog" type="button" aria-label="Close demo catalog">×</button></div>
+      <div class="dialog-product-grid" id="dialog-catalog-grid"></div>
+      <div class="store-map-panel"><div><p class="eyebrow">LOCAL STORE · BENGALURU</p><strong>See Shamir Carpet Store on Google Maps</strong><span>Open the store listing for its public photos and directions.</span></div><a class="button button-primary" href="https://www.google.com/maps/place/Shahmir+Carpet+Store/@13.0424919,77.5498626,17z/data=!3m1!4b1!4m6!3m5!1s0x3bae3df827f889ad:0x40fa164a9db52f8f!8m2!3d13.0424919!4d77.5498626!16s%2Fg%2F11tmjfpt2m" target="_blank" rel="noreferrer">Visit Shamir Carpet Store ↗</a></div>
+    </dialog>
+    <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">RR</span><span>Rapid<span class="brand-accent">-Rugger</span></span></a><p>Voice-confirmed carpet stock for local discovery</p><span class="footer-status"><i></i><span id="service-status">Connecting to demo catalog</span></span></footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

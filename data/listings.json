@@ -1,0 +1,62 @@
+[
+  {
+    "id": "demo-01",
+    "category": "Carpet",
+    "size": "5 × 7 ft",
+    "color": "Rust",
+    "material": "Wool blend",
+    "price": 6800,
+    "stock": 2,
+    "seller": "Demo seller · Bengaluru",
+    "confirmedAt": "2026-11-26T03:30:00.000Z",
+    "demo": true
+  },
+  {
+    "id": "demo-02",
+    "category": "Carpet",
+    "size": "6 × 9 ft",
+    "color": "Indigo",
+    "material": "Cotton",
+    "price": 9200,
+    "stock": 1,
+    "seller": "Demo seller · Bengaluru",
+    "confirmedAt": "2026-11-26T02:45:00.000Z",
+    "demo": true
+  },
+  {
+    "id": "demo-03",
+    "category": "Carpet",
+    "size": "5 × 7 ft",
+    "color": "Ivory",
+    "material": "Jute blend",
+    "price": 5400,
+    "stock": 3,
+    "seller": "Demo seller · Bengaluru",
+    "confirmedAt": "2026-11-25T10:20:00.000Z",
+    "demo": true
+  },
+  {
+    "id": "demo-04",
+    "category": "Carpet",
+    "size": "4 × 6 ft",
+    "color": "Maroon",
+    "material": "Wool",
+    "price": 7200,
+    "stock": 1,
+    "seller": "Demo seller · Bengaluru",
+    "confirmedAt": "2026-11-25T07:10:00.000Z",
+    "demo": true
+  },
+  {
+    "id": "demo-05",
+    "category": "Carpet",
+    "size": "6 × 9 ft",
+    "color": "Beige",
+    "material": "Cotton blend",
+    "price": 8100,
+    "stock": 2,
+    "seller": "Demo seller · Bengaluru",
+    "confirmedAt": "2026-11-24T05:30:00.000Z",
+    "demo": true
+  }
+]
