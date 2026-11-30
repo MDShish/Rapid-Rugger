@@ -6,7 +6,7 @@
 
 Built for **India Runs on Voice — Round 2**, under the **Livelihoods and Small Business** theme. Our team is based in Bengaluru, Karnataka, with a carpet-sourcing connection to Uttar Pradesh.
 
-[Open the companion live storefront](https://script.google.com/macros/s/AKfycbw2MwJhsWKG9LJohR9Ap9E51-z0FuBOb6q3kKcTo4FMN1_m0IHGUUcq18puBhbfNBkW/exec) · [Submission guide](SUBMISSION.md) · [Technical notes](PROJECT_NOTES.md) · [Repository pitch deck](submission/rapid-rugger-pitch.pdf)
+[Watch the YouTube demo](https://www.youtube.com/watch?v=LAqIZti9J88) · [Open the live storefront](https://script.google.com/macros/s/AKfycbw2MwJhsWKG9LJohR9Ap9E51-z0FuBOb6q3kKcTo4FMN1_m0IHGUUcq18puBhbfNBkW/exec) · [Submission guide](SUBMISSION.md) · [Technical notes](PROJECT_NOTES.md) · [Repository pitch deck](submission/rapid-rugger-pitch.pdf)
 
 ## The problem
 
